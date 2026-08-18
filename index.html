@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>South India F&B Marketing Manifest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:#0F2E23;
+    --green-mid:#173C2C;
+    --cream:#F5EFDC;
+    --amber:#E8963B;
+    --red-cap:#C1461D;
+    --line:rgba(245,239,220,0.16);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--green-deep);
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(232,150,59,0.08), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(232,150,59,0.06), transparent 45%);
+    color:var(--cream);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+  }
+
+  .wrap{max-width:1080px; margin:0 auto; padding:56px 24px 80px;}
+
+  /* header */
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:24px;
+    border-bottom:2px solid var(--line);
+    padding-bottom:28px;
+    margin-bottom:36px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--amber);
+    margin-bottom:10px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-optical-sizing:auto;
+    font-size:clamp(32px, 5vw, 52px);
+    line-height:1.02;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  h1 .sub{
+    display:block;
+    font-weight:300;
+    font-style:italic;
+    font-size:0.42em;
+    color:var(--cream);
+    opacity:0.7;
+    margin-top:8px;
+  }
+  .manifest-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--cream);
+    opacity:0.65;
+    text-align:right;
+    line-height:1.8;
+  }
+  .manifest-meta span{color:var(--amber);}
+
+  /* caveat strip */
+  .caveat{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    background:var(--green-mid);
+    border:1px solid var(--line);
+    border-left:3px solid var(--red-cap);
+    padding:16px 18px;
+    border-radius:2px;
+    margin-bottom:44px;
+    font-size:14px;
+    line-height:1.55;
+    color:var(--cream);
+    opacity:0.92;
+  }
+  .caveat b{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--red-cap);
+    font-weight:600;
+    letter-spacing:0.04em;
+  }
+
+  /* controls */
+  .controls{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    margin-bottom:22px;
+    flex-wrap:wrap;
+  }
+  .count{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--cream);
+    opacity:0.55;
+  }
+  #search{
+    background:transparent;
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:9px 14px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--cream);
+    min-width:220px;
+    outline:none;
+  }
+  #search::placeholder{color:rgba(245,239,220,0.4);}
+  #search:focus{border-color:var(--amber);}
+
+  /* grid of tags */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));
+    gap:20px;
+  }
+
+  .tag{
+    position:relative;
+    background:var(--cream);
+    color:var(--green-deep);
+    border-radius:4px;
+    padding:22px 22px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    transition:transform 0.18s ease, box-shadow 0.18s ease;
+    box-shadow:0 1px 0 rgba(0,0,0,0.2);
+  }
+  .tag:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 24px rgba(0,0,0,0.28);
+  }
+  /* perforation notch, like a manifest tag punch-hole */
+  .tag::before{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:-9px;
+    width:18px;
+    height:18px;
+    background:var(--green-deep);
+    border-radius:50%;
+    transform:translateY(-50%);
+  }
+  .tag-index{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    color:var(--red-cap);
+    text-transform:uppercase;
+  }
+  .name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:22px;
+    line-height:1.15;
+    margin:0;
+  }
+  .title{
+    font-size:13.5px;
+    color:var(--green-mid);
+    opacity:0.85;
+    margin:0;
+  }
+  .divider{
+    height:1px;
+    background:rgba(15,46,35,0.14);
+    margin:6px 0 2px;
+  }
+  .field{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+  }
+  .field .k{opacity:0.55; letter-spacing:0.06em; text-transform:uppercase; font-size:10.5px;}
+  .field .v{text-align:right;}
+  .field .v a{color:var(--red-cap); text-decoration:none; word-break:break-all;}
+  .field .v a:hover{text-decoration:underline;}
+  .status{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:#3E7A52;
+  }
+  .status::before{
+    content:"";
+    width:6px; height:6px;
+    background:#3E7A52;
+    border-radius:50%;
+  }
+  .status.na{color:#A6462B;}
+  .status.na::before{background:#A6462B;}
+
+  footer{
+    margin-top:56px;
+    padding-top:22px;
+    border-top:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--cream);
+    opacity:0.5;
+    letter-spacing:0.04em;
+  }
+
+  @media (max-width:520px){
+    .manifest-meta{text-align:left;}
+    header{flex-direction:column; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="eyebrow">Prospect Manifest &middot; F&amp;B / Beverage Sector</div>
+      <h1>Marketing Contacts
+        <span class="sub">South India &mdash; sourced via Vibe Prospecting</span>
+      </h1>
+    </div>
+    <div class="manifest-meta">
+      ROUTE&nbsp;<span>AP · TG · TN · KA</span><br>
+      DEPT&nbsp;<span>MARKETING</span><br>
+      LOT SIZE&nbsp;<span>5 / 5</span>
+    </div>
+  </header>
+
+  <div class="caveat">
+    <b>NOTE</b>
+    <span>No company in this region is tagged specifically as "soft drinks" &mdash; the closest matches are food &amp; beverage manufacturers headquartered across Andhra Pradesh, Telangana, Tamil Nadu &amp; Karnataka. John Distilleries is the one true beverage-industry name below; the rest are adjacent F&amp;B/FMCG brands. No direct-dial numbers were on file &mdash; only verified professional emails.</span>
+  </div>
+
+  <div class="controls">
+    <div class="count" id="count">5 contacts on file</div>
+    <input id="search" type="text" placeholder="filter by name, company, city&hellip;">
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    EXPORTED 25 JUL 2026 &nbsp;&middot;&nbsp; VIBE PROSPECTING &nbsp;&middot;&nbsp; FOR INTERNAL OUTREACH USE
+  </footer>
+</div>
+
+<script>
+const contacts = [
+  {
+    name:"Aditya Acharya",
+    title:"Corporate Brand Manager",
+    company:"CCL Products India (Continental Coffee)",
+    city:"Hyderabad, Telangana",
+    email:"aditya.a@continental.coffee",
+    verified:true
+  },
+  {
+    name:"Bharath Ram",
+    title:"Category Head, Marketing",
+    company:"ID Fresh Food",
+    city:"Bengaluru, Karnataka",
+    email:"bharath@idfreshfood.com",
+    verified:true
+  },
+  {
+    name:"Ashath Ismail",
+    title:"Marketing Manager",
+    company:"Tiger Foods India",
+    city:"Chennai, Tamil Nadu",
+    email:"ashath@tigerfoodsindia.com",
+    verified:true
+  },
+  {
+    name:"Vidwan D A",
+    title:"Brand Ambassador (Sales)",
+    company:"John Distilleries",
+    city:"Bengaluru, Karnataka",
+    email:"vidwan@jdl.in",
+    verified:true
+  },
+  {
+    name:"Varun Oberoi",
+    title:"VP, Head of Marketing & Corporate Communications",
+    company:"Indo Nissin Foods",
+    city:"Bengaluru, Karnataka",
+    email:"varun.oberoi@nissin.com",
+    verified:true
+  }
+];
+
+const grid = document.getElementById('grid');
+const search = document.getElementById('search');
+const count = document.getElementById('count');
+
+function render(list){
+  grid.innerHTML = '';
+  list.forEach((c, i) => {
+    const tag = document.createElement('div');
+    tag.className = 'tag';
+    tag.innerHTML = `
+      <div class="tag-index">LOT-0${i+1}</div>
+      <h3 class="name">${c.name}</h3>
+      <p class="title">${c.title}</p>
+      <div class="divider"></div>
+      <div class="field"><span class="k">Company</span><span class="v">${c.company}</span></div>
+      <div class="field"><span class="k">Location</span><span class="v">${c.city}</span></div>
+      <div class="field"><span class="k">Email</span><span class="v"><a href="mailto:${c.email}">${c.email}</a></span></div>
+      <div class="field"><span class="k">Phone</span><span class="v">&mdash;</span></div>
+      <div class="status ${c.verified ? '' : 'na'}">${c.verified ? 'Email verified' : 'Unverified'}</div>
+    `;
+    grid.appendChild(tag);
+  });
+  count.textContent = `${list.length} contact${list.length===1?'':'s'} on file`;
+}
+
+search.addEventListener('input', () => {
+  const q = search.value.trim().toLowerCase();
+  const filtered = contacts.filter(c =>
+    c.name.toLowerCase().includes(q) ||
+    c.company.toLowerCase().includes(q) ||
+    c.city.toLowerCase().includes(q) ||
+    c.title.toLowerCase().includes(q)
+  );
+  render(filtered);
+});
+
+render(contacts);
+</script>
+</body>
+</html>
